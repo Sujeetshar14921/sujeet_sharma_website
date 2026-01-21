@@ -180,7 +180,7 @@ export default function ProfileAdminPage() {
       </div>
 
       <form onSubmit={handleSubmit} suppressHydrationWarning>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 px-4 sm:px-0 lg:grid-cols-2">
           {/* Basic Info */}
           <Card>
             <CardHeader>

@@ -100,7 +100,7 @@ export default function CommentsAdminPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 px-4 sm:px-0">
       <div>
         <h2 className="text-2xl font-bold tracking-tight">Comments</h2>
         <p className="text-muted-foreground">
@@ -124,7 +124,7 @@ export default function CommentsAdminPage() {
                   key={comment.id}
                   className="rounded-lg border border-secondary/50 bg-secondary/5 p-4"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-medium">{comment.author_name}</span>
@@ -140,11 +140,11 @@ export default function CommentsAdminPage() {
                         {formatDate(comment.created_at)}
                       </p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 w-full lg:w-auto flex-col lg:flex-row">
                       <Button
                         size="sm"
                         variant="outline"
-                        className="gap-1 border-green-500 text-green-500 hover:bg-green-500 hover:text-white bg-transparent"
+                        className="gap-1 border-green-500 text-green-500 hover:bg-green-500 hover:text-white bg-transparent w-full lg:w-auto"
                         onClick={() => handleApprove(comment.id, true)}
                       >
                         <Check className="h-4 w-4" />
@@ -153,7 +153,7 @@ export default function CommentsAdminPage() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="gap-1 border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground bg-transparent"
+                        className="gap-1 border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground bg-transparent w-full lg:w-auto"
                         onClick={() => setDeleteId(comment.id)}
                       >
                         <X className="h-4 w-4" />
@@ -186,7 +186,7 @@ export default function CommentsAdminPage() {
               {approvedComments.map((comment) => (
                 <div
                   key={comment.id}
-                  className="flex items-start justify-between gap-4 rounded-lg border border-border p-4"
+                  className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 rounded-lg border border-border p-4"
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
@@ -200,7 +200,7 @@ export default function CommentsAdminPage() {
                     </p>
                     <p className="mt-2 text-sm">{comment.content}</p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 lg:flex-none">
                     <Button
                       size="icon"
                       variant="ghost"

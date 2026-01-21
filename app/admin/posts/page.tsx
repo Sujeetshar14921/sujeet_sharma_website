@@ -87,7 +87,7 @@ export default function PostsAdminPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 px-4 sm:px-0">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Blog Posts</h2>
@@ -112,35 +112,19 @@ export default function PostsAdminPage() {
         </CardHeader>
         <CardContent>
           {posts.length > 0 ? (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Views</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead className="w-17.5" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              {/* Mobile View - Cards */}
+              <div className="space-y-3 lg:hidden">
                 {posts.map((post) => (
-                  <TableRow key={post.id}>
-                    <TableCell className="font-medium">{post.title}</TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={post.status === "published" ? "default" : "secondary"}
-                      >
-                        {post.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>{post.views}</TableCell>
-                    <TableCell>
-                      {formatDate(post.published_at || post.created_at)}
-                    </TableCell>
-                    <TableCell>
+                  <div
+                    key={post.id}
+                    className="rounded-lg border border-border p-4 space-y-2"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-medium text-sm">{post.title}</h3>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
+                          <Button variant="ghost" size="icon" className="h-8 w-8">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -166,11 +150,85 @@ export default function PostsAdminPage() {
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <Badge
+                        variant={post.status === "published" ? "default" : "secondary"}
+                      >
+                        {post.status}
+                      </Badge>
+                      <span className="text-muted-foreground">{post.views} views</span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      {formatDate(post.published_at || post.created_at)}
+                    </div>
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
+              </div>
+
+              {/* Desktop View - Table */}
+              <div className="hidden lg:block overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Views</TableHead>
+                      <TableHead>Date</TableHead>
+                      <TableHead className="w-17.5" />
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {posts.map((post) => (
+                      <TableRow key={post.id}>
+                        <TableCell className="font-medium">{post.title}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={post.status === "published" ? "default" : "secondary"}
+                          >
+                            {post.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{post.views}</TableCell>
+                        <TableCell>
+                          {formatDate(post.published_at || post.created_at)}
+                        </TableCell>
+                        <TableCell>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                <Link href={`/blog/${post.slug}`} className="flex items-center gap-2">
+                                  <Eye className="h-4 w-4" />
+                                  View
+                                </Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                                <Link href={`/admin/posts/${post.id}`} className="flex items-center gap-2">
+                                  <Pencil className="h-4 w-4" />
+                                  Edit
+                                </Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="flex items-center gap-2 text-destructive"
+                                onClick={() => setDeleteId(post.id)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                                Delete
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           ) : (
             <div className="py-12 text-center">
               <FileText className="mx-auto mb-4 h-12 w-12 text-muted-foreground/30" />

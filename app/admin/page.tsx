@@ -126,7 +126,7 @@ export default async function AdminDashboard() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 px-4 sm:px-0 sm:grid-cols-2 lg:grid-cols-3">
         {statCards.map((stat) => {
           const Icon = stat.icon
           return (
@@ -159,7 +159,7 @@ export default async function AdminDashboard() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 px-4 sm:px-0 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href="/admin/posts/new"
               className="flex items-center gap-3 rounded-lg border border-border p-4 transition-colors hover:bg-muted"

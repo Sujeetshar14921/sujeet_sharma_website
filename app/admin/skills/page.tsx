@@ -180,7 +180,7 @@ export default function SkillsAdminPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 px-4 sm:px-0">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Skills</h2>
@@ -294,7 +294,7 @@ export default function SkillsAdminPage() {
         </CardHeader>
         <CardContent>
           {skills.length > 0 ? (
-            <div className="space-y-6">
+            <div className="space-y-6 px-4 sm:px-0">
               {Object.entries(groupedSkills).map(([category, categorySkills]) => (
                 <div key={category}>
                   <h3 className="mb-3 text-sm font-medium capitalize text-muted-foreground">
