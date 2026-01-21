@@ -48,6 +48,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [likeStates, setLikeStates] = useState<{ [key: string]: { count: number; liked: boolean; loading: boolean } }>({})
   const [commentOpen, setCommentOpen] = useState<{ [key: string]: boolean }>({})
   const [showLoginDialog, setShowLoginDialog] = useState(false)
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set())
   
   useEffect(() => {
     const checkAuth = async () => {
@@ -144,7 +145,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                       className="group overflow-hidden border border-border/30 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
                     >
                       <div className="relative aspect-video overflow-hidden bg-muted">
-                        {project.image_url ? (
+                        {project.image_url && !failedImages.has(project.id) ? (
                           <>
                             <Image
                               src={project.image_url}
@@ -153,6 +154,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               className="object-cover transition-transform group-hover:scale-105"
                               priority={false}
                               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              onError={() => setFailedImages(prev => new Set(prev).add(project.id))}
                             />
                           </>
                         ) : (
