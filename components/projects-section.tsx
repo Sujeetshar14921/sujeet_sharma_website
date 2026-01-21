@@ -138,7 +138,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           <>
             {/* Featured Projects */}
             {featuredProjects.length > 0 && (
-              <div className="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mb-12 grid gap-6 px-4 sm:px-0 md:grid-cols-2 lg:grid-cols-3">
                 {featuredProjects.map((project) => (
                   <div key={project.id}>
                     <Card
