@@ -21,9 +21,18 @@ const nextConfig: NextConfig = {
         hostname: "**.shopify.com",
       },
     ],
+    minimumCacheTTL: 60,
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   turbopack: {
     root: path.join(__dirname),
+    resolveAlias: {
+      "@vercel/turbopack-next": "next",
+    },
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

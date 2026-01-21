@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Loader2, Code2 } from "lucide-react"
+import { Loader2, Code2, ArrowLeft } from "lucide-react"
 import { createBrowserClient } from "@/lib/client"
 import { ThemeToggle } from "@/components/theme-toggle"
 
