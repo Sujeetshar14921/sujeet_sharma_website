@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Light background -->
+  <rect width="200" height="200" fill="#ffffff" rx="40"/>
+  
+  <!-- Circular dashed border -->
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#999" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.5"/>
+  
+  <!-- Text along circular path -->
+  <defs>
+    <path id="topCurve" d="M 25,100 A 75,75 0 0,1 175,100" fill="none"/>
+    <path id="bottomCurve" d="M 175,100 A 75,75 0 0,1 25,100" fill="none"/>
+  </defs>
+  
+  <text font-family="Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.5" fill="#333">
+    <textPath href="#topCurve" startOffset="50%" text-anchor="middle">
+      SUJEET SHARMA • PORTFOLIO
+    </textPath>
+  </text>
+  
+  <text font-family="Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="2.5" fill="#333">
+    <textPath href="#bottomCurve" startOffset="50%" text-anchor="middle">
+      AND BLOGS
+    </textPath>
+  </text>
+  
+  <!-- Blue S -->
+  <text x="75" y="125" font-family="Arial, sans-serif" font-size="90" font-weight="bold" fill="#0ea5e9" text-anchor="middle">S</text>
+  
+  <!-- Orange S -->
+  <text x="125" y="125" font-family="Arial, sans-serif" font-size="90" font-weight="bold" fill="#ff8c42" text-anchor="middle">S</text>
+</svg>
