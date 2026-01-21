@@ -64,12 +64,14 @@ async function getPostData(slug: string) {
   // Increment view count
   if (postResult.data) {
     const currentViews = postResult.data.views_count || 0
-    supabase
-      .from("posts")
-      .update({ views_count: currentViews + 1 })
-      .eq("id", postResult.data.id)
-      .then()
-      .catch((err) => console.error("Failed to update views:", err))
+    try {
+      await supabase
+        .from("posts")
+        .update({ views_count: currentViews + 1 })
+        .eq("id", postResult.data.id)
+    } catch (err) {
+      console.error("Failed to update views:", err)
+    }
   }
 
   return {
