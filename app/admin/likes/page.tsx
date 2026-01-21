@@ -117,7 +117,7 @@ export default function LikesAdminPage() {
                   <div className="flex-1">
                     <p className="font-medium">{like.posts?.title || "Unknown Post"}</p>
                     <p className="text-xs text-muted-foreground">
-                      Visitor: {like.visitor_id.substring(0, 8)}... • {formatDate(like.created_at)}
+                      Visitor: {like.visitor_id ? like.visitor_id.substring(0, 8) + "..." : "Unknown"} • {formatDate(like.created_at)}
                     </p>
                   </div>
                   <Button
