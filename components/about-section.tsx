@@ -82,10 +82,10 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
             {education.length > 0 ? (
               <>
                 {/* Mobile scrollable cards */}
-                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide">
-                  <div className="flex flex-nowrap gap-4 pb-2">
+                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory">
+                  <div className="flex flex-nowrap gap-4 pb-2 px-4">
                     {education.map((edu) => (
-                      <div key={edu.id} className="flex-none shrink-0 w-72">
+                      <div key={edu.id} className="flex-none shrink-0 w-full sm:w-96 md:w-80 snap-center">
                         <Card className="h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-primary/50">
                           <CardContent className="p-4 flex flex-col h-full">
                           <div>
@@ -271,10 +271,10 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
             {experience.length > 0 ? (
               <>
                 {/* Mobile scrollable cards */}
-                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide">
-                  <div className="flex flex-nowrap gap-4 pb-2">
+                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory">
+                  <div className="flex flex-nowrap gap-4 pb-2 px-4">
                     {experience.map((exp) => (
-                      <div key={exp.id} className="flex-none shrink-0 w-72">
+                      <div key={exp.id} className="flex-none shrink-0 w-full sm:w-96 md:w-80 snap-center">
                         <Card className="h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-secondary/50">
                           <CardContent className="p-4 flex flex-col h-full">
                           <div>
