@@ -41,7 +41,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
   }, [fullText])
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center px-4 pt-16 overflow-hidden bg-background">
+    <section className="relative flex min-h-screen items-center justify-center px-4 sm:px-6 md:px-8 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-background">
       {/* Enhanced background - Static, no animation */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* Gradient orbs - Static positions */}
@@ -54,7 +54,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
         <div className="absolute bottom-1/4 left-1/3 h-72 w-72 rounded-full bg-linear-to-t from-secondary/30 via-secondary/15 to-transparent blur-3xl" />
         
         {/* Grid background - Static */}
-        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(68,68,68,.12)_25%,rgba(68,68,68,.12)_50%,transparent_50%,transparent_75%,rgba(68,68,68,.12)_75%,rgba(68,68,68,.12))] [background-size:60px_60px] opacity-60" />
+        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(68,68,68,.12)_25%,rgba(68,68,68,.12)_50%,transparent_50%,transparent_75%,rgba(68,68,68,.12)_75%,rgba(68,68,68,.12))] bg-size-[60px_60px] opacity-60" />
         
         {/* Radial gradient overlay */}
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-background/40" />
@@ -87,24 +87,24 @@ export function HeroSection({ profile }: HeroSectionProps) {
           <span className="text-sm text-muted-foreground">Available for new opportunities</span>
         </div>
 
-        <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+        <h1 className="mb-6 md:mb-8 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           Hi, I&apos;m{" "}
           <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
             {profile?.full_name || "Developer"}
           </span>
         </h1>
 
-        <div className="mb-6 h-8 font-mono text-xl text-muted-foreground sm:text-2xl">
+        <div className="mb-8 md:mb-10 h-8 font-mono text-lg sm:text-xl md:text-2xl text-muted-foreground">
           <span className="text-primary">{">"}</span> {displayText}
           <span className="animate-pulse text-secondary">|</span>
         </div>
 
-        <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
+        <p className="mx-auto mb-10 md:mb-12 max-w-2xl text-base sm:text-lg md:text-lg text-muted-foreground leading-relaxed">
           {profile?.bio ||
             "Passionate about building scalable web applications and creating elegant solutions to complex problems. Let's build something amazing together."}
         </p>
 
-        <div className="mb-12 flex flex-wrap items-center justify-center gap-4">
+        <div className="mb-16 md:mb-20 flex flex-wrap items-center justify-center gap-4">
           <Button asChild size="lg" className="gap-2">
             <Link href="#projects">
               View My Work

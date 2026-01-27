@@ -100,12 +100,12 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                     }}
                     onTouchStart={(e) => handleTouchStart(category, e)}
                     onTouchEnd={(e) => handleTouchEnd(category, e)}
-                    className="overflow-x-auto scrollbar-hide"
+                    className="overflow-x-auto overflow-y-hidden scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0"
                     style={{
                       scrollBehavior: "smooth",
                     }}
                   >
-                    <div className="flex flex-wrap gap-3 sm:gap-4 md:gap-6">
+                    <div className="flex flex-nowrap gap-3 sm:gap-4 md:gap-6 overflow-x-auto pb-2 scroll-smooth scrollbar-hide">
                       {categorySkills.map((skill) => (
                         <a
                           key={skill.id}
