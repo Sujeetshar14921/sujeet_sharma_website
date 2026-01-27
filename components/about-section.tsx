@@ -82,11 +82,12 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
             {education.length > 0 ? (
               <>
                 {/* Mobile scrollable cards */}
-                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide -mx-4 px-4">
-                  <div className="flex flex-nowrap gap-3 pb-2 scroll-smooth">
+                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide">
+                  <div className="flex flex-nowrap gap-4 pb-2">
                     {education.map((edu) => (
-                      <Card key={edu.id} className="flex-none shrink-0 w-72 border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-primary/50">
-                        <CardContent className="p-4 flex flex-col h-full">
+                      <div key={edu.id} className="flex-none shrink-0 w-72">
+                        <Card className="h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-primary/50">
+                          <CardContent className="p-4 flex flex-col h-full">
                           <div>
                             <h4 className="font-semibold text-foreground text-sm md:text-base">{edu.degree}</h4>
                             <p className="text-xs md:text-sm font-medium text-primary mt-1">{edu.institution}</p>
@@ -157,7 +158,8 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
                             </div>
                           )}
                         </CardContent>
-                      </Card>
+                        </Card>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -269,11 +271,12 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
             {experience.length > 0 ? (
               <>
                 {/* Mobile scrollable cards */}
-                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide -mx-4 px-4">
-                  <div className="flex flex-nowrap gap-3 pb-2 scroll-smooth">
+                <div className="block lg:hidden overflow-x-auto overflow-y-hidden scrollbar-hide">
+                  <div className="flex flex-nowrap gap-4 pb-2">
                     {experience.map((exp) => (
-                      <Card key={exp.id} className="flex-none shrink-0 w-72 border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-secondary/50">
-                        <CardContent className="p-4 flex flex-col h-full">
+                      <div key={exp.id} className="flex-none shrink-0 w-72">
+                        <Card className="h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md hover:shadow-lg transition-all duration-300 hover:border-secondary/50">
+                          <CardContent className="p-4 flex flex-col h-full">
                           <div>
                             <div className="flex items-start justify-between gap-2">
                               <div>
@@ -341,7 +344,8 @@ export function AboutSection({ education, experience }: AboutSectionProps) {
                             </div>
                           )}
                         </CardContent>
-                      </Card>
+                        </Card>
+                      </div>
                     ))}
                   </div>
                 </div>
