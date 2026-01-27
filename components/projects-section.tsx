@@ -138,188 +138,187 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           <>
             {/* Featured Projects */}
             {featuredProjects.length > 0 && (
-              <div className="mb-12 grid gap-6 px-4 sm:px-0 md:grid-cols-2 lg:grid-cols-3">
-                {featuredProjects.map((project) => (
-                  <div key={project.id}>
-                    <Card
-                      className="group overflow-hidden border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
-                    >
-                      <div className="relative aspect-video overflow-hidden bg-muted">
-                        {project.image_url && !failedImages.has(project.id) ? (
-                          <>
-                            <Image
-                              src={project.image_url}
-                              alt={project.title}
-                              fill
-                              className="object-cover transition-transform group-hover:scale-105"
-                              priority={false}
-                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                              onError={() => setFailedImages(prev => new Set(prev).add(project.id))}
-                            />
-                          </>
-                        ) : (
-                          <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
-                            <Folder className="h-16 w-16 text-muted-foreground/50" />
-                          </div>
-                        )}
-                        <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                      </div>
-                      <CardContent className="p-5">
-                        <h3 className="mb-2 text-lg font-bold text-foreground">{project.title}</h3>
-                        <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
-                          {project.description}
-                        </p>
-                        <div className="mb-4 flex flex-wrap gap-2">
-                          {project.technologies.slice(0, 4).map((tech) => (
-                            <Badge key={tech} variant="secondary" className="text-xs bg-primary/10 text-primary border-0">
-                              {tech}
-                            </Badge>
-                          ))}
-                          {project.technologies.length > 4 && (
-                            <Badge variant="outline" className="text-xs">
-                              +{project.technologies.length - 4}
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="flex gap-2 pt-2 pb-4 border-b border-border/50">
-                          {project.live_url && (
-                            <Button asChild size="sm" variant="default" className="text-xs">
-                              <Link href={project.live_url} target="_blank">
-                                <ExternalLink className="mr-1 h-3 w-3" />
-                                Live Demo
-                              </Link>
-                            </Button>
-                          )}
-                          {project.github_url && (
-                            <Button asChild size="sm" variant="outline">
-                              <Link href={project.github_url} target="_blank">
-                                <Github className="mr-1 h-3 w-3" />
-                                Code
-                              </Link>
-                            </Button>
-                          )}
-                        </div>
-                        {/* Engagement Actions */}
-                        <div className="flex items-center justify-between pt-4">
-                          <div className="flex items-center gap-4">
-                            <button
-                              onClick={() => {
-                                initializeLikeState(project.id, project.likesCount || 0)
-                                handleLike(project.id)
-                              }}
-                              suppressHydrationWarning
-                              className={cn(
-                                "flex items-center gap-1 text-sm transition-colors",
-                                likeStates[project.id]?.liked
-                                  ? "text-red-500"
-                                  : "text-muted-foreground hover:text-red-500"
-                              )}
-                              disabled={likeStates[project.id]?.loading}
-                            >
-                              <Heart
-                                className={cn(
-                                  "h-4 w-4",
-                                  likeStates[project.id]?.liked && "fill-red-500"
-                                )}
-                              />
-                              {likeStates[project.id]?.count ?? project.likesCount ?? 0}
-                            </button>
-                            <button
-                              onClick={() => handleCommentClick(project.id)}
-                              suppressHydrationWarning
-                              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
-                            >
-                              <MessageCircle className="h-4 w-4" />
-                              {project.commentsCount || 0}
-                            </button>
-                          </div>
-                          <button
-                            onClick={() => setShareOpen({ ...shareOpen, [project.id]: true })}
-                            suppressHydrationWarning
-                            className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
-                          >
-                            <Share2 className="h-4 w-4" />
-                            Share
-                          </button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                    <ShareDialog
-                      open={shareOpen[project.id] || false}
-                      onOpenChange={(open) => setShareOpen({ ...shareOpen, [project.id]: open })}
-                      title={project.title}
-                      url={`/projects/${project.id}`}
-                    />
-                    <ProjectCommentDialog
-                      open={commentOpen[project.id] || false}
-                      onOpenChange={(open) => setCommentOpen({ ...commentOpen, [project.id]: open })}
-                      projectId={project.id}
-                      projectTitle={project.title}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Other Projects */}
-            {otherProjects.length > 0 && (
               <>
-                <h3 className="mb-6 text-xl font-semibold">Other Projects</h3>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {otherProjects.map((project) => (
-                    <div key={project.id}>
-                      <Card
-                        className="group h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/50 flex flex-col"
-                      >
-                        <CardContent className="p-5 flex-1 flex flex-col">
-                          <div className="mb-3 flex items-start justify-between">
-                            <Folder className="h-8 w-8 text-primary" />
-                            <div className="flex gap-2">
-                              {project.github_url && (
-                                <Link
-                                  href={project.github_url}
-                                  target="_blank"
-                                  className="text-muted-foreground hover:text-primary"
-                                >
-                                  <Github className="h-4 w-4" />
-                                </Link>
-                              )}
-                              {project.live_url && (
-                                <Link
-                                  href={project.live_url}
-                                  target="_blank"
-                                  className="text-muted-foreground hover:text-primary"
-                                >
-                                  <ExternalLink className="h-4 w-4" />
-                                </Link>
+                {/* Mobile: Horizontal scroll */}
+                <div className="block md:hidden overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory mb-12">
+                  <div className="flex flex-nowrap gap-4 pb-2 px-4">
+                    {featuredProjects.map((project) => (
+                      <div key={project.id} className="flex-none shrink-0 w-full sm:w-96 snap-center">
+                        <Card
+                          className="group h-full overflow-hidden border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
+                        >
+                          <div className="relative aspect-video overflow-hidden bg-muted">
+                            {project.image_url && !failedImages.has(project.id) ? (
+                              <>
+                                <Image
+                                  src={project.image_url}
+                                  alt={project.title}
+                                  fill
+                                  className="object-cover transition-transform group-hover:scale-105"
+                                  priority={false}
+                                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                  onError={() => setFailedImages(prev => new Set(prev).add(project.id))}
+                                />
+                              </>
+                            ) : (
+                              <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
+                                <Folder className="h-16 w-16 text-muted-foreground/50" />
+                              </div>
+                            )}
+                            <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                          </div>
+                          <CardContent className="p-5 flex flex-col h-full">
+                            <h3 className="mb-2 text-lg font-bold text-foreground">{project.title}</h3>
+                            <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
+                              {project.description}
+                            </p>
+                            <div className="mb-4 flex flex-wrap gap-2">
+                              {project.technologies.slice(0, 4).map((tech) => (
+                                <Badge key={tech} variant="secondary" className="text-xs bg-primary/10 text-primary border-0">
+                                  {tech}
+                                </Badge>
+                              ))}
+                              {project.technologies.length > 4 && (
+                                <Badge variant="outline" className="text-xs">
+                                  +{project.technologies.length - 4}
+                                </Badge>
                               )}
                             </div>
-                          </div>
-                          <h4 className="mb-2 font-bold text-foreground">{project.title}</h4>
-                          <p className="mb-3 text-sm text-muted-foreground line-clamp-2 flex-1">
+                            <div className="flex gap-2 pt-2 pb-4 border-b border-border/50">
+                              {project.live_url && (
+                                <Button asChild size="sm" variant="default" className="text-xs">
+                                  <Link href={project.live_url} target="_blank">
+                                    <ExternalLink className="mr-1 h-3 w-3" />
+                                    Live Demo
+                                  </Link>
+                                </Button>
+                              )}
+                              {project.github_url && (
+                                <Button asChild size="sm" variant="outline">
+                                  <Link href={project.github_url} target="_blank">
+                                    <Github className="mr-1 h-3 w-3" />
+                                    Code
+                                  </Link>
+                                </Button>
+                              )}
+                            </div>
+                            {/* Engagement Actions */}
+                            <div className="flex items-center justify-between pt-4">
+                              <div className="flex items-center gap-4">
+                                <button
+                                  onClick={() => {
+                                    initializeLikeState(project.id, project.likesCount || 0)
+                                    handleLike(project.id)
+                                  }}
+                                  suppressHydrationWarning
+                                  className={cn(
+                                    "flex items-center gap-1 text-sm transition-colors",
+                                    likeStates[project.id]?.liked
+                                      ? "text-red-500"
+                                      : "text-muted-foreground hover:text-red-500"
+                                  )}
+                                  disabled={likeStates[project.id]?.loading}
+                                >
+                                  <Heart
+                                    className={cn(
+                                      "h-4 w-4",
+                                      likeStates[project.id]?.liked && "fill-red-500"
+                                    )}
+                                  />
+                                  {likeStates[project.id]?.count ?? project.likesCount ?? 0}
+                                </button>
+                                <button
+                                  onClick={() => handleCommentClick(project.id)}
+                                  suppressHydrationWarning
+                                  className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+                                >
+                                  <MessageCircle className="h-4 w-4" />
+                                  {project.commentsCount || 0}
+                                </button>
+                              </div>
+                              <button
+                                onClick={() => setShareOpen({ ...shareOpen, [project.id]: true })}
+                                suppressHydrationWarning
+                                className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+                              >
+                                <Share2 className="h-4 w-4" />
+                                Share
+                              </button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                        <ShareDialog
+                          open={shareOpen[project.id] || false}
+                          onOpenChange={(open) => setShareOpen({ ...shareOpen, [project.id]: open })}
+                          title={project.title}
+                          url={`/projects/${project.id}`}
+                        />
+                        <ProjectCommentDialog
+                          open={commentOpen[project.id] || false}
+                          onOpenChange={(open) => setCommentOpen({ ...commentOpen, [project.id]: open })}
+                          projectId={project.id}
+                          projectTitle={project.title}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Desktop: Featured Projects Grid */}
+                <div className="hidden md:grid mb-12 gap-6 px-4 sm:px-0 md:grid-cols-2 lg:grid-cols-3">
+                  {featuredProjects.map((project) => (
+                    <div key={project.id}>
+                      <Card
+                        className="group overflow-hidden border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
+                      >
+                        <div className="relative aspect-video overflow-hidden bg-muted">
+                          {project.image_url && !failedImages.has(project.id) ? (
+                            <>
+                              <Image
+                                src={project.image_url}
+                                alt={project.title}
+                                fill
+                                className="object-cover transition-transform group-hover:scale-105"
+                                priority={false}
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                onError={() => setFailedImages(prev => new Set(prev).add(project.id))}
+                              />
+                            </>
+                          ) : (
+                            <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
+                              <Folder className="h-16 w-16 text-muted-foreground/50" />
+                            </div>
+                          )}
+                          <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                        </div>
+                        <CardContent className="p-5">
+                          <h3 className="mb-2 text-lg font-bold text-foreground">{project.title}</h3>
+                          <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
                             {project.description}
                           </p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.technologies.slice(0, 3).map((tech) => (
-                              <span
-                                key={tech}
-                                className="text-xs text-muted-foreground"
-                              >
+                          <div className="mb-4 flex flex-wrap gap-2">
+                            {project.technologies.slice(0, 4).map((tech) => (
+                              <Badge key={tech} variant="secondary" className="text-xs bg-primary/10 text-primary border-0">
                                 {tech}
-                                {project.technologies.indexOf(tech) < Math.min(2, project.technologies.length - 1) && " • "}
-                              </span>
+                              </Badge>
                             ))}
+                            {project.technologies.length > 4 && (
+                              <Badge variant="outline" className="text-xs">
+                                +{project.technologies.length - 4}
+                              </Badge>
+                            )}
                           </div>
                           {/* Engagement Actions */}
-                          <div className="flex items-center justify-between border-t border-border/50 pt-3 mt-4">
-                            <div className="flex items-center gap-3">
+                          <div className="flex items-center justify-between pt-4">
+                            <div className="flex items-center gap-4">
                               <button
                                 onClick={() => {
                                   initializeLikeState(project.id, project.likesCount || 0)
                                   handleLike(project.id)
                                 }}
+                                suppressHydrationWarning
                                 className={cn(
-                                  "flex items-center gap-1 text-xs transition-colors",
+                                  "flex items-center gap-1 text-sm transition-colors",
                                   likeStates[project.id]?.liked
                                     ? "text-red-500"
                                     : "text-muted-foreground hover:text-red-500"
@@ -328,7 +327,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               >
                                 <Heart
                                   className={cn(
-                                    "h-3 w-3",
+                                    "h-4 w-4",
                                     likeStates[project.id]?.liked && "fill-red-500"
                                   )}
                                 />
@@ -336,17 +335,20 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               </button>
                               <button
                                 onClick={() => handleCommentClick(project.id)}
-                                className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary"
+                                suppressHydrationWarning
+                                className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
                               >
-                                <MessageCircle className="h-3 w-3" />
+                                <MessageCircle className="h-4 w-4" />
                                 {project.commentsCount || 0}
                               </button>
                             </div>
                             <button
                               onClick={() => setShareOpen({ ...shareOpen, [project.id]: true })}
-                              className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary"
+                              suppressHydrationWarning
+                              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
                             >
-                              <Share2 className="h-3 w-3" />
+                              <Share2 className="h-4 w-4" />
+                              Share
                             </button>
                           </div>
                         </CardContent>
@@ -378,6 +380,114 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               </p>
             </CardContent>
           </Card>
+        )}
+
+        {/* Other Projects */}
+        {otherProjects.length > 0 && (
+          <>
+            <h3 className="mb-6 text-xl font-semibold">Other Projects</h3>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {otherProjects.map((project) => (
+                <div key={project.id}>
+                  <Card
+                    className="group h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/50 flex flex-col"
+                  >
+                    <CardContent className="p-5 flex-1 flex flex-col">
+                      <div className="mb-3 flex items-start justify-between">
+                        <Folder className="h-8 w-8 text-primary" />
+                        <div className="flex gap-2">
+                          {project.github_url && (
+                            <Link
+                              href={project.github_url}
+                              target="_blank"
+                              className="text-muted-foreground hover:text-primary"
+                            >
+                              <Github className="h-4 w-4" />
+                            </Link>
+                          )}
+                          {project.live_url && (
+                            <Link
+                              href={project.live_url}
+                              target="_blank"
+                              className="text-muted-foreground hover:text-primary"
+                            >
+                              <ExternalLink className="h-4 w-4" />
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                      <h4 className="mb-2 font-bold text-foreground">{project.title}</h4>
+                      <p className="mb-3 text-sm text-muted-foreground line-clamp-2 flex-1">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs text-muted-foreground"
+                          >
+                            {tech}
+                            {project.technologies.indexOf(tech) < Math.min(2, project.technologies.length - 1) && " • "}
+                          </span>
+                        ))}
+                      </div>
+                      {/* Engagement Actions */}
+                      <div className="flex items-center justify-between border-t border-border/50 pt-3 mt-4">
+                        <div className="flex items-center gap-3">
+                          <button
+                            onClick={() => {
+                              initializeLikeState(project.id, project.likesCount || 0)
+                              handleLike(project.id)
+                            }}
+                            className={cn(
+                              "flex items-center gap-1 text-xs transition-colors",
+                              likeStates[project.id]?.liked
+                                ? "text-red-500"
+                                : "text-muted-foreground hover:text-red-500"
+                            )}
+                            disabled={likeStates[project.id]?.loading}
+                          >
+                            <Heart
+                              className={cn(
+                                "h-3 w-3",
+                                likeStates[project.id]?.liked && "fill-red-500"
+                              )}
+                            />
+                            {likeStates[project.id]?.count ?? project.likesCount ?? 0}
+                          </button>
+                          <button
+                            onClick={() => handleCommentClick(project.id)}
+                            className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary"
+                          >
+                            <MessageCircle className="h-3 w-3" />
+                            {project.commentsCount || 0}
+                          </button>
+                        </div>
+                        <button
+                          onClick={() => setShareOpen({ ...shareOpen, [project.id]: true })}
+                          className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary"
+                        >
+                          <Share2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  <ShareDialog
+                    open={shareOpen[project.id] || false}
+                    onOpenChange={(open) => setShareOpen({ ...shareOpen, [project.id]: open })}
+                    title={project.title}
+                    url={`/projects/${project.id}`}
+                  />
+                  <ProjectCommentDialog
+                    open={commentOpen[project.id] || false}
+                    onOpenChange={(open) => setCommentOpen({ ...commentOpen, [project.id]: open })}
+                    projectId={project.id}
+                    projectTitle={project.title}
+                  />
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
 
