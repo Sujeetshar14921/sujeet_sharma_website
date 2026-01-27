@@ -70,7 +70,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
           <div className="space-y-3 md:space-y-6">
             <Card className="border-border/50 bg-card/50">
               <CardContent className="flex items-center gap-3 md:gap-4 p-4 md:p-6">
-                <div className="flex h-10 md:h-12 w-10 md:w-12 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0">
+                <div className="flex h-10 md:h-12 w-10 md:w-12 items-center justify-center rounded-lg bg-primary/10 shrink-0">
                   <Mail className="h-5 md:h-6 w-5 md:w-6 text-primary" />
                 </div>
                 <div className="min-w-0">
@@ -84,7 +84,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
 
             <Card className="border-border/50 bg-card/50">
               <CardContent className="flex items-center gap-3 md:gap-4 p-4 md:p-6">
-                <div className="flex h-10 md:h-12 w-10 md:w-12 items-center justify-center rounded-lg bg-secondary/10 flex-shrink-0">
+                <div className="flex h-10 md:h-12 w-10 md:w-12 items-center justify-center rounded-lg bg-secondary/10 shrink-0">
                   <MapPin className="h-5 md:h-6 w-5 md:w-6 text-secondary" />
                 </div>
                 <div className="min-w-0">

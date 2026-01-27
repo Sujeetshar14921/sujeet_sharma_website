@@ -142,7 +142,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 {featuredProjects.map((project) => (
                   <div key={project.id}>
                     <Card
-                      className="group overflow-hidden border border-border/30 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
+                      className="group overflow-hidden border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1"
                     >
                       <div className="relative aspect-video overflow-hidden bg-muted">
                         {project.image_url && !failedImages.has(project.id) ? (
@@ -158,11 +158,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                             />
                           </>
                         ) : (
-                          <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
+                          <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
                             <Folder className="h-16 w-16 text-muted-foreground/50" />
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                        <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                       </div>
                       <CardContent className="p-5">
                         <h3 className="mb-2 text-lg font-bold text-foreground">{project.title}</h3>
@@ -269,7 +269,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   {otherProjects.map((project) => (
                     <div key={project.id}>
                       <Card
-                        className="group h-full border border-border/30 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/50 flex flex-col"
+                        className="group h-full border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/50 flex flex-col"
                       >
                         <CardContent className="p-5 flex-1 flex flex-col">
                           <div className="mb-3 flex items-start justify-between">

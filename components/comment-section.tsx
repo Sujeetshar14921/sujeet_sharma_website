@@ -191,7 +191,7 @@ export function CommentSection({ postId, comments: initialComments }: CommentSec
           </CardHeader>
           <CardContent className="p-0">
             <div className="space-y-0 divide-y divide-border/30">
-              <div className="max-h-[500px] overflow-y-auto pr-2">
+              <div className="max-h-125 overflow-y-auto pr-2">
                 {comments.slice(0, visibleCount).map((comment) => (
                   <div key={comment.id} className="p-4 hover:bg-muted/30 transition-colors">
                     <div className="flex gap-4">
@@ -207,7 +207,7 @@ export function CommentSection({ postId, comments: initialComments }: CommentSec
                             {formatDate(comment.created_at)}
                           </span>
                         </div>
-                        <p className="text-sm text-muted-foreground break-words">{comment.content}</p>
+                        <p className="text-sm text-muted-foreground wrap-break-word">{comment.content}</p>
                       </div>
                     </div>
                   </div>

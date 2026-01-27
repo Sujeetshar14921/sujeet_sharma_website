@@ -102,7 +102,7 @@ export function BlogCard({ post }: BlogCardProps) {
   return (
     <>
       <Link href={`/blog/${normalizedPostSlug}`} className="block">
-        <Card className="group overflow-hidden border border-border/30 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 h-full cursor-pointer">
+        <Card className="group overflow-hidden border border-border/30 bg-linear-to-br from-card/80 to-card/40 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 h-full cursor-pointer">
           <div className="relative aspect-video overflow-hidden bg-muted">
             {post.cover_image ? (
               <Image
@@ -112,7 +112,7 @@ export function BlogCard({ post }: BlogCardProps) {
                 className="object-cover transition-transform group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
+              <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/20 to-secondary/20">
                 <FileText className="h-12 w-12 text-muted-foreground/50" />
               </div>
             )}

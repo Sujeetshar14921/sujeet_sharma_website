@@ -112,7 +112,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                           href={skill.link_url || "#"}
                           target={skill.link_url ? "_blank" : undefined}
                           rel={skill.link_url ? "noopener noreferrer" : undefined}
-                          className="flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-lg bg-gradient-to-br from-card/60 to-card/30 border border-border/30 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/50 cursor-pointer group w-28 sm:w-32 md:w-40"
+                          className="flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-lg bg-linear-to-br from-card/60 to-card/30 border border-border/30 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/50 cursor-pointer group w-28 sm:w-32 md:w-40"
                         >
                         {/* Circular Logo with Ring */}
                         <div className="relative w-16 sm:w-20 h-16 sm:h-20 mb-2 sm:mb-3 rounded-full overflow-hidden bg-muted border-4 border-primary/40 shadow-lg group-hover:shadow-xl group-hover:border-primary/70 transition-all">
@@ -125,7 +125,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                               sizes="80px"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-muted-foreground bg-gradient-to-br from-muted to-muted-foreground/20">
+                            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-muted-foreground bg-linear-to-br from-muted to-muted-foreground/20">
                               {skill.name.substring(0, 2).toUpperCase()}
                             </div>
                           )}

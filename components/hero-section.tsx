@@ -45,13 +45,13 @@ export function HeroSection({ profile }: HeroSectionProps) {
       {/* Enhanced background - Static, no animation */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* Gradient orbs - Static positions */}
-        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-gradient-to-br from-primary/45 via-primary/25 to-transparent blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-gradient-to-tr from-secondary/45 via-secondary/25 to-transparent blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-accent/40 via-accent/20 to-transparent blur-3xl" />
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-linear-to-br from-primary/45 via-primary/25 to-transparent blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-linear-to-tr from-secondary/45 via-secondary/25 to-transparent blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-r from-accent/40 via-accent/20 to-transparent blur-3xl" />
         
         {/* Additional orbs with vibrant colors */}
-        <div className="absolute top-1/3 right-1/4 h-64 w-64 rounded-full bg-gradient-to-l from-primary/35 via-transparent to-transparent blur-2xl" />
-        <div className="absolute bottom-1/4 left-1/3 h-72 w-72 rounded-full bg-gradient-to-t from-secondary/30 via-secondary/15 to-transparent blur-3xl" />
+        <div className="absolute top-1/3 right-1/4 h-64 w-64 rounded-full bg-linear-to-l from-primary/35 via-transparent to-transparent blur-2xl" />
+        <div className="absolute bottom-1/4 left-1/3 h-72 w-72 rounded-full bg-linear-to-t from-secondary/30 via-secondary/15 to-transparent blur-3xl" />
         
         {/* Grid background - Static */}
         <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(68,68,68,.12)_25%,rgba(68,68,68,.12)_50%,transparent_50%,transparent_75%,rgba(68,68,68,.12)_75%,rgba(68,68,68,.12))] [background-size:60px_60px] opacity-60" />
@@ -65,7 +65,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
         {profile?.avatar_url && (
           <div className="mb-8 flex justify-center">
             <div className="relative h-32 w-32 sm:h-40 sm:w-40">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-secondary p-1">
+              <div className="absolute inset-0 rounded-full bg-linear-to-r from-primary to-secondary p-1">
                 <div className="h-full w-full rounded-full bg-background overflow-hidden">
                   <img
                     src={profile.avatar_url}
@@ -89,7 +89,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
         <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           Hi, I&apos;m{" "}
-          <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
             {profile?.full_name || "Developer"}
           </span>
         </h1>

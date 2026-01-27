@@ -42,7 +42,7 @@ export function Footer({ profile }: FooterProps) {
                   href={profile.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-blue-500 text-blue-500 transition-colors hover:bg-blue-500/10 hover:text-blue-400"
                   title="GitHub Profile"
                 >
                   <Github className="h-5 w-5" />
@@ -53,7 +53,7 @@ export function Footer({ profile }: FooterProps) {
                   href={profile.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-blue-600 text-blue-600 transition-colors hover:bg-blue-600/10 hover:text-blue-500"
                   title="LinkedIn Profile"
                 >
                   <Linkedin className="h-5 w-5" />
@@ -62,7 +62,7 @@ export function Footer({ profile }: FooterProps) {
               {profile?.email && (
                 <Link
                   href={`mailto:${profile.email}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-red-500 text-red-500 transition-colors hover:bg-red-500/10 hover:text-red-400"
                   title="Email"
                 >
                   <Mail className="h-5 w-5" />
