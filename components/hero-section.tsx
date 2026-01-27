@@ -79,40 +79,40 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </div>
         )}
 
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-4 py-2">
+        <div className="mb-6 md:mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 sm:px-4 py-2 text-xs sm:text-sm">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
           </span>
-          <span className="text-sm text-muted-foreground">Available for new opportunities</span>
+          <span className="text-xs sm:text-sm text-muted-foreground">Available for new opportunities</span>
         </div>
 
-        <h1 className="mb-6 md:mb-8 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+        <h1 className="mb-6 md:mb-8 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight sm:leading-tight">
           Hi, I&apos;m{" "}
-          <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <span className="block bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
             {profile?.full_name || "Developer"}
           </span>
         </h1>
 
-        <div className="mb-8 md:mb-10 h-8 font-mono text-lg sm:text-xl md:text-2xl text-muted-foreground">
+        <div className="mb-8 md:mb-10 h-7 sm:h-8 md:h-10 font-mono text-base sm:text-lg md:text-2xl text-muted-foreground">
           <span className="text-primary">{">"}</span> {displayText}
           <span className="animate-pulse text-secondary">|</span>
         </div>
 
-        <p className="mx-auto mb-10 md:mb-12 max-w-2xl text-base sm:text-lg md:text-lg text-muted-foreground leading-relaxed">
+        <p className="mx-auto mb-10 md:mb-12 max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
           {profile?.bio ||
             "Passionate about building scalable web applications and creating elegant solutions to complex problems. Let's build something amazing together."}
         </p>
 
-        <div className="mb-16 md:mb-20 flex flex-wrap items-center justify-center gap-4">
-          <Button asChild size="lg" className="gap-2">
+        <div className="mb-16 md:mb-20 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <Button asChild size="lg" className="gap-2 w-full sm:w-auto">
             <Link href="#projects">
               View My Work
               <ArrowDown className="h-4 w-4" />
             </Link>
           </Button>
           {profile?.resume_url && (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
               <Link href={profile.resume_url} target="_blank">
                 Download Resume
               </Link>
@@ -120,7 +120,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {profile?.github_url && (
             <Link
               href={profile.github_url}
