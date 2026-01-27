@@ -73,24 +73,24 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
   }
 
   return (
-    <section id="skills" className="py-20 px-4 bg-muted/30">
+    <section id="skills" className="py-12 md:py-20 px-4 bg-muted/30">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
-          <h2 className="mb-4 text-3xl font-bold sm:text-4xl">
+        <div className="mb-8 md:mb-12 text-center">
+          <h2 className="mb-3 md:mb-4 text-2xl md:text-4xl font-bold">
             Technical <span className="text-primary">Skills</span>
           </h2>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
+          <p className="mx-auto max-w-2xl text-sm md:text-base text-muted-foreground">
             Technologies and tools I work with
           </p>
         </div>
 
         {Object.keys(groupedSkills).length > 0 ? (
-          <div className="space-y-8">
+          <div className="space-y-6 md:space-y-8">
             {Object.entries(groupedSkills).map(([category, categorySkills]) => {
               const borderColor = categoryColors[category] || categoryColors.other
               return (
                 <div key={category}>
-                  <h3 className="mb-6 text-lg font-semibold capitalize text-foreground">
+                  <h3 className="mb-4 md:mb-6 text-base md:text-lg font-semibold capitalize text-foreground">
                     {categoryLabels[category] || category}
                   </h3>
                   {/* Swipeable container for mobile */}
@@ -105,17 +105,17 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                       scrollBehavior: "smooth",
                     }}
                   >
-                    <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 min-w-min sm:min-w-full">
+                    <div className="flex flex-wrap gap-3 sm:gap-4 md:gap-6">
                       {categorySkills.map((skill) => (
                         <a
                           key={skill.id}
                           href={skill.link_url || "#"}
                           target={skill.link_url ? "_blank" : undefined}
                           rel={skill.link_url ? "noopener noreferrer" : undefined}
-                          className="flex flex-col items-center justify-center text-center p-4 rounded-lg bg-gradient-to-br from-card/60 to-card/30 border border-border/30 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/50 cursor-pointer group w-32 sm:w-auto flex-shrink-0 sm:flex-shrink"
+                          className="flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-lg bg-gradient-to-br from-card/60 to-card/30 border border-border/30 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/50 cursor-pointer group w-28 sm:w-32 md:w-40"
                         >
                         {/* Circular Logo with Ring */}
-                        <div className="relative w-20 h-20 mb-3 rounded-full overflow-hidden bg-muted border-4 border-primary/40 shadow-lg group-hover:shadow-xl group-hover:border-primary/70 transition-all">
+                        <div className="relative w-16 sm:w-20 h-16 sm:h-20 mb-2 sm:mb-3 rounded-full overflow-hidden bg-muted border-4 border-primary/40 shadow-lg group-hover:shadow-xl group-hover:border-primary/70 transition-all">
                           {skill.logo_url ? (
                             <Image
                               src={skill.logo_url}
@@ -132,12 +132,12 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                         </div>
 
                         {/* Skill Name */}
-                        <h4 className="font-semibold text-sm mb-2 text-foreground group-hover:text-primary transition-colors">
+                        <h4 className="font-semibold text-xs sm:text-sm mb-1 sm:mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-2">
                           {skill.name}
                         </h4>
 
                         {/* Proficiency Percentage */}
-                        <div className="text-lg font-bold text-primary">
+                        <div className="text-base sm:text-lg font-bold text-primary">
                           {skill.proficiency}%
                         </div>
                       </a>
